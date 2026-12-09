@@ -36,11 +36,35 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
 .dash-skeleton { color: transparent !important; border-radius: 6px; background: linear-gradient(90deg, var(--color-panel) 25%, var(--color-border-line) 50%, var(--color-panel) 75%); background-size: 200% 100%; animation: cx-shimmer 1.4s infinite linear; }
 @keyframes cx-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .dash-skeleton { animation: none; } }
+.cx-toolbar-wrap { position: sticky; top: 10px; z-index: 20; max-width: 920px; margin: -32px auto 20px; display: flex; justify-content: flex-end; pointer-events: none; }
+.cx-toolbar { pointer-events: auto; display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 3px; border: 1px solid var(--color-border-line); border-radius: 999px; background: color-mix(in srgb, var(--color-panel) 85%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--cds-shadow-popover); font-family: var(--font-anthropic-sans); font-size: 13px; }
+.cx-toolbar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cx-toolbar label { position: relative; cursor: pointer; }
+.cx-toolbar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cx-toolbar label span { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; color: var(--color-fg-muted); white-space: nowrap; transition: background .2s ease, color .2s ease; }
+.cx-toolbar label:hover span { color: var(--color-fg); }
+.cx-toolbar input:checked + span { background: var(--color-bg); color: var(--color-fg); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.cx-toolbar input:focus-visible + span { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+.cx-dots { display: inline-flex; gap: 2px; }
+.cx-dots i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+@media (max-width: 640px) {
+  .cx-toolbar-wrap { position: static; margin: -24px auto 20px; justify-content: flex-start; overflow-x: auto; }
+  .cx-dots { display: none; }
+}
+@media print { .cx-toolbar-wrap { display: none; } }
 .site-foot { max-width: 920px; margin: 0 auto; padding: 24px 0 8px; border-top: 1px solid var(--color-border-line); color: var(--color-fg-muted); font-size: 13px; line-height: 1.6; }
 .site-foot a { color: inherit; }
 </style>
 </head>
 <body>
+<div class="cx-toolbar-wrap">
+  <fieldset class="cx-toolbar">
+    <legend>Chart colours</legend>
+    <label><input type="radio" name="cx-colors" value="bright" checked><span><b class="cx-dots"><i style="background:#257de0"></i><i style="background:#f47230"></i><i style="background:#00b894"></i><i style="background:#f2a600"></i><i style="background:#ee7fac"></i><i style="background:#008a17"></i></b>Bright</span></label>
+    <label><input type="radio" name="cx-colors" value="vivid"><span><b class="cx-dots"><i style="background:#E8590C"></i><i style="background:#1C7ED6"></i><i style="background:#2F9E44"></i><i style="background:#AE3EC9"></i><i style="background:#F59F00"></i><i style="background:#E64980"></i></b>Vivid</span></label>
+    <label><input type="radio" name="cx-colors" value="cb"><span><b class="cx-dots"><i style="background:#D55E00"></i><i style="background:#0072B2"></i><i style="background:#CC79A7"></i><i style="background:#E69F00"></i><i style="background:#009E73"></i><i style="background:#56B4E9"></i></b>Colour-blind safe</span></label>
+  </fieldset>
+</div>
 <style>
 .cx { max-width: 920px; margin: 0 auto; color: var(--color-fg); font-family: var(--font-anthropic-sans); }
 .cx-say { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
@@ -206,9 +230,27 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
     spell_2023: 'data/spell_2023.json',
     stations: 'data/stations.json',
   };
+  // Station colours, in station order: Sault Ste. Marie A, Lake Superior PP, Montreal River,
+  // Wawa A, Chapleau A, Elliot Lake A. Each palette has light- and dark-mode shades,
+  // checked for colour-blind separation and lightness on each background.
+  const PALETTES = {
+    bright: { light: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17'],
+              dark:  ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23'] },
+    vivid:  { light: ['#E8590C', '#1C7ED6', '#2F9E44', '#AE3EC9', '#F59F00', '#E64980'],
+              dark:  ['#E8590C', '#1C7ED6', '#2F9E44', '#AE3EC9', '#d28e05', '#E64980'] },
+    cb:     { light: ['#D55E00', '#0072B2', '#CC79A7', '#E69F00', '#009E73', '#56B4E9'],
+              dark:  ['#D55E00', '#0072B2', '#CC79A7', '#d28e05', '#009E73', '#3d9bd6'] },
+  };
+  const ALIASES = { colourblind: 'cb', colorblind: 'cb', 'colour-blind': 'cb', 'color-blind': 'cb' };
+  const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const readStored = () => { try { return localStorage.getItem('cx-colors'); } catch (e) { return null; } };
+  const fromUrl = new URLSearchParams(location.search).get('colors');
+  let paletteKey = [fromUrl && (ALIASES[fromUrl.toLowerCase()] || fromUrl.toLowerCase()), readStored(), 'bright']
+    .find((k) => k && PALETTES[k]);
+  const shades = () => PALETTES[paletteKey][darkQuery && darkQuery.matches ? 'dark' : 'light'];
   const raw = {}; const calcs = {}; const draws = []; let state = 'loading';
   const dash = {
-    colors: ['#D97757', '#4A7FB0', '#8E6BBF', '#5A9A57', '#C49A2C', '#B5577F'],
+    colors: shades().slice(),
     calc(id, spec) { calcs[id] = { ...spec, cache: undefined }; },
     data(id) {
       if (state === 'error') return { status: 'error', data: [] };
@@ -252,6 +294,30 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
       .then(() => { state = 'ok'; runAll(); watchWidths(); })
       .catch((e) => { console.error(e); state = 'error'; runAll(); });
   };
+
+  // Colour switcher: recolours every chart, legend swatch and the tooltips' marks.
+  const applyPalette = (redraw) => {
+    dash.colors.splice(0, dash.colors.length, ...shades());
+    document.querySelectorAll('[data-swatch]').forEach((el) => {
+      el.style.background = dash.colors[Number(el.getAttribute('data-swatch')) % dash.colors.length];
+    });
+    document.querySelectorAll('.cx-toolbar input[name="cx-colors"]').forEach((r) => { r.checked = r.value === paletteKey; });
+    if (redraw && state === 'ok') runAll();
+  };
+  dash._setPalette = (key) => {
+    if (!PALETTES[key]) return;
+    paletteKey = key;
+    try { localStorage.setItem('cx-colors', key); } catch (e) { /* private mode */ }
+    const url = new URL(location.href);
+    if (key === 'bright') url.searchParams.delete('colors'); else url.searchParams.set('colors', key);
+    history.replaceState(null, '', url);
+    applyPalette(true);
+  };
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.name === 'cx-colors') dash._setPalette(e.target.value);
+  });
+  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', () => applyPalette(true));
+  dash._applyPalette = applyPalette;
   window.dash = dash;
 })();
 </script>
@@ -691,6 +757,6 @@ dash.calc('cross_fuel', {
   });
 })();
 </script>
-<script>window.dash._start();</script>
+<script>window.dash._applyPalette(false); window.dash._start();</script>
 </body>
 </html>
