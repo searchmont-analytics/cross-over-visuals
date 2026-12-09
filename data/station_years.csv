@@ -1,0 +1,189 @@
+station,year,days,cross,near10,crossF
+Chapleau A,1966,214,0,2,95
+Chapleau A,1967,214,2,5,102
+Chapleau A,1968,213,0,4,85
+Chapleau A,1969,214,0,2,104
+Chapleau A,1970,214,0,1,94
+Chapleau A,1971,214,0,7,109
+Chapleau A,1972,214,1,11,97
+Chapleau A,1973,214,0,4,98
+Chapleau A,1974,214,0,3,87
+Chapleau A,1975,214,0,11,113
+Chapleau A,1978,91,0,0,22
+Chapleau A,1979,4,0,0,0
+Chapleau A,1980,183,0,0,60
+Chapleau A,1981,183,0,0,65
+Chapleau A,1982,183,0,0,57
+Chapleau A,1983,183,0,1,68
+Chapleau A,1984,183,0,1,60
+Chapleau A,1985,183,0,0,49
+Chapleau A,1986,4,0,0,0
+Chapleau A,1987,183,0,0,69
+Chapleau A,1988,1,0,0,0
+Chapleau A,1989,183,0,0,74
+Chapleau A,1994,214,2,11,107
+Chapleau A,1995,214,3,15,99
+Chapleau A,1996,214,1,7,98
+Chapleau A,1997,214,4,16,107
+Chapleau A,1998,214,1,9,110
+Chapleau A,1999,214,6,14,116
+Chapleau A,2000,214,1,8,103
+Chapleau A,2001,214,0,13,118
+Chapleau A,2002,214,0,2,101
+Chapleau A,2003,214,2,18,105
+Chapleau A,2004,214,0,4,109
+Chapleau A,2005,214,1,16,117
+Chapleau A,2006,214,5,13,113
+Chapleau A,2007,214,3,16,115
+Chapleau A,2008,214,0,1,96
+Chapleau A,2009,214,0,3,87
+Chapleau A,2010,214,1,7,112
+Chapleau A,2011,214,0,10,126
+Chapleau A,2012,214,1,14,123
+Chapleau A,2013,214,1,6,88
+Chapleau A,2014,214,0,5,91
+Chapleau A,2015,214,0,10,104
+Chapleau A,2016,214,1,14,111
+Chapleau A,2017,213,0,3,105
+Chapleau A,2018,214,1,13,109
+Chapleau A,2019,214,0,6,109
+Chapleau A,2020,214,2,17,93
+Chapleau A,2024,31,0,0,13
+Chapleau A,2025,214,4,12,103
+Chapleau A,2026,214,4,14,116
+Elliot Lake A,1994,214,3,10,120
+Elliot Lake A,1995,214,0,6,97
+Elliot Lake A,1996,214,0,3,92
+Elliot Lake A,1997,214,0,5,108
+Elliot Lake A,1998,214,0,3,129
+Elliot Lake A,1999,214,4,16,136
+Lake Superior PP,2014,214,1,7,85
+Lake Superior PP,2015,214,0,4,96
+Lake Superior PP,2016,214,2,10,108
+Lake Superior PP,2017,213,0,7,106
+Lake Superior PP,2018,214,0,10,112
+Lake Superior PP,2019,214,0,3,102
+Lake Superior PP,2020,214,1,6,86
+Lake Superior PP,2021,214,0,4,109
+Lake Superior PP,2022,214,0,5,94
+Lake Superior PP,2023,214,3,13,116
+Lake Superior PP,2024,214,0,3,121
+Lake Superior PP,2025,214,1,11,100
+Lake Superior PP,2026,214,1,10,106
+Montreal River,2004,92,0,1,31
+Montreal River,2005,104,0,8,60
+Montreal River,2006,214,1,12,108
+Montreal River,2007,214,1,9,99
+Sault Ste. Marie A,1962,160,0,6,70
+Sault Ste. Marie A,1963,214,0,3,99
+Sault Ste. Marie A,1964,214,0,2,86
+Sault Ste. Marie A,1965,214,0,0,77
+Sault Ste. Marie A,1966,214,0,4,103
+Sault Ste. Marie A,1967,214,1,3,99
+Sault Ste. Marie A,1968,213,0,0,93
+Sault Ste. Marie A,1969,214,0,0,100
+Sault Ste. Marie A,1970,214,0,0,88
+Sault Ste. Marie A,1971,214,0,3,90
+Sault Ste. Marie A,1972,214,0,5,86
+Sault Ste. Marie A,1973,214,0,2,90
+Sault Ste. Marie A,1974,214,0,0,78
+Sault Ste. Marie A,1975,214,0,2,93
+Sault Ste. Marie A,1976,214,0,3,105
+Sault Ste. Marie A,1977,214,0,3,80
+Sault Ste. Marie A,1978,214,0,0,71
+Sault Ste. Marie A,1979,214,0,2,74
+Sault Ste. Marie A,1980,214,0,4,80
+Sault Ste. Marie A,1981,214,1,2,82
+Sault Ste. Marie A,1982,214,0,3,84
+Sault Ste. Marie A,1983,214,1,2,100
+Sault Ste. Marie A,1984,214,0,1,88
+Sault Ste. Marie A,1985,214,0,1,76
+Sault Ste. Marie A,1986,214,0,1,82
+Sault Ste. Marie A,1987,214,0,3,98
+Sault Ste. Marie A,1988,214,2,9,99
+Sault Ste. Marie A,1989,214,0,5,96
+Sault Ste. Marie A,1990,214,0,0,63
+Sault Ste. Marie A,1991,214,0,0,101
+Sault Ste. Marie A,1992,214,0,1,70
+Sault Ste. Marie A,1993,214,0,0,65
+Sault Ste. Marie A,1994,214,0,0,71
+Sault Ste. Marie A,1995,214,0,2,86
+Sault Ste. Marie A,1996,214,0,2,78
+Sault Ste. Marie A,1997,214,0,1,76
+Sault Ste. Marie A,1998,214,0,2,103
+Sault Ste. Marie A,1999,214,0,3,105
+Sault Ste. Marie A,2000,214,0,2,93
+Sault Ste. Marie A,2001,214,0,0,87
+Sault Ste. Marie A,2002,214,0,1,103
+Sault Ste. Marie A,2003,214,0,0,104
+Sault Ste. Marie A,2004,214,0,0,80
+Sault Ste. Marie A,2005,214,0,2,109
+Sault Ste. Marie A,2006,214,0,3,119
+Sault Ste. Marie A,2007,214,0,9,112
+Sault Ste. Marie A,2008,214,0,0,86
+Sault Ste. Marie A,2009,214,0,1,86
+Sault Ste. Marie A,2010,214,0,1,111
+Sault Ste. Marie A,2011,214,0,1,93
+Sault Ste. Marie A,2012,9,0,1,7
+Sault Ste. Marie A,2013,127,0,0,44
+Sault Ste. Marie A,2014,214,0,0,74
+Sault Ste. Marie A,2015,214,0,2,94
+Sault Ste. Marie A,2016,214,0,6,101
+Sault Ste. Marie A,2017,213,0,2,96
+Sault Ste. Marie A,2018,214,0,4,99
+Sault Ste. Marie A,2019,214,0,2,89
+Sault Ste. Marie A,2020,214,0,0,93
+Sault Ste. Marie A,2021,214,0,5,101
+Sault Ste. Marie A,2022,214,0,5,91
+Sault Ste. Marie A,2023,214,3,7,95
+Sault Ste. Marie A,2024,214,0,2,115
+Sault Ste. Marie A,2025,214,0,5,83
+Sault Ste. Marie A,2026,214,0,4,98
+Wawa A,1977,214,0,4,71
+Wawa A,1978,122,0,4,54
+Wawa A,1979,214,0,0,73
+Wawa A,1980,214,2,5,77
+Wawa A,1981,214,0,2,65
+Wawa A,1982,214,0,6,56
+Wawa A,1983,214,0,3,74
+Wawa A,1984,214,0,4,78
+Wawa A,1985,214,0,1,52
+Wawa A,1986,214,1,3,75
+Wawa A,1987,214,0,4,75
+Wawa A,1988,214,0,4,72
+Wawa A,1989,214,0,1,78
+Wawa A,1990,214,0,0,61
+Wawa A,1991,214,0,2,84
+Wawa A,1992,214,0,1,67
+Wawa A,1993,214,0,1,47
+Wawa A,1994,214,0,1,54
+Wawa A,1995,214,0,2,70
+Wawa A,1996,214,1,3,54
+Wawa A,1997,214,0,3,76
+Wawa A,1998,214,0,5,92
+Wawa A,1999,214,2,10,84
+Wawa A,2000,214,0,3,71
+Wawa A,2001,214,1,4,73
+Wawa A,2002,214,0,0,57
+Wawa A,2003,214,2,6,83
+Wawa A,2004,214,1,3,67
+Wawa A,2005,214,0,7,100
+Wawa A,2006,214,2,6,105
+Wawa A,2007,214,0,3,88
+Wawa A,2008,214,0,1,63
+Wawa A,2009,214,0,1,45
+Wawa A,2010,214,0,4,93
+Wawa A,2012,172,0,1,76
+Wawa A,2013,214,1,5,57
+Wawa A,2014,214,0,3,56
+Wawa A,2015,214,0,0,56
+Wawa A,2016,214,0,5,79
+Wawa A,2017,46,0,0,15
+Wawa A,2019,214,0,1,69
+Wawa A,2020,214,1,5,64
+Wawa A,2021,214,0,1,75
+Wawa A,2022,214,0,6,59
+Wawa A,2023,214,2,9,85
+Wawa A,2024,214,0,0,93
+Wawa A,2025,214,0,5,69
+Wawa A,2026,214,0,6,74
