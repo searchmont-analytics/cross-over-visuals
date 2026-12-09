@@ -13,15 +13,14 @@ The page covers 65 fire seasons (1962–2026) at six federal weather stations ne
 5. **More close calls in the 2020s.** Near-crossover days per season at Sault Ste. Marie A.
 6. **What it means for Searchmont.** Fine-fuel dryness on crossover days, and FireSmart timing.
 
-## Chart colours
+## Chart colours and theme
 
-A switcher at the top of the page offers three palettes, each with its own light- and dark-mode shades:
+A round palette button in the lower-right corner opens the display options (click away from it, or press Esc, to close them):
 
-- **Bright** (default)
-- **Vivid**
-- **Colour-blind safe**, based on the Okabe–Ito palette
+- **Colours:** **Bright** (default), **Vivid**, or **Colour-blind safe** (based on the Okabe–Ito palette). Each has its own light- and dark-mode shades.
+- **Theme:** **Auto** (follows the reader's device setting, the default), **Light**, or **Dark**.
 
-The page remembers the reader's choice. To share a link that opens with a particular palette, add `?colors=vivid` or `?colors=cb` to the address. All three palettes were checked for separation under common types of colour blindness. Each chart also has a legend and hover labels, so colour never carries meaning on its own.
+The page remembers each reader's choices. To share a link that opens with particular settings, add them to the address, for example `?colors=cb&theme=dark` (`colors` can be `bright`, `vivid` or `cb`; `theme` can be `auto`, `light` or `dark`). All three palettes were checked for separation under common types of colour blindness. Each chart also has a legend and hover labels, so colour never carries meaning on its own.
 
 ## Files
 

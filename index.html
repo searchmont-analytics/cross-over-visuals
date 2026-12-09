@@ -8,62 +8,117 @@
 <meta property="og:title" content="Crossover Days Near Searchmont">
 <meta property="og:description" content="When temperature overtakes humidity: 65 years of fire-weather crossover days around Searchmont, Ontario.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23D97757%27/%3E%3Cpath d=%27M7 24 L25 8%27 stroke=%27%23faf9f6%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<script>
+// Apply a chosen theme before the page paints, so a dark-mode reader never sees a light flash.
+(function () {
+  var t = new URLSearchParams(location.search).get('theme');
+  try { t = t || localStorage.getItem('cx-theme'); } catch (e) {}
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --color-fg: #1f1e1b; --color-fg-muted: #6b6a65; --color-bg: #faf9f6; --color-panel: #f1efe9; --color-border-line: #e3e0d8;
   --font-anthropic-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --cds-font-size-caption: 13px; --cds-font-weight-medium: 600;
   --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 32px;
   --cds-pad-lg: 18px; --cds-radius: 10px;
+  --color-fg: #1f1e1b; --color-fg-muted: #6b6a65; --color-bg: #faf9f6; --color-panel: #f1efe9; --color-border-line: #e3e0d8;
   --cds-text-secondary: #6b6a65; --cds-chart-axis: #c9c5bb; --cds-chart-grid: #ebe8e1; --cds-chart-muted: #b9b4a8;
   --cds-chart-reference: #8a857a; --cds-chart-status-critical: #c2412d;
-  --cds-surface-popover: #ffffff; --cds-border: #e3e0d8; --cds-shadow-popover: 0 6px 24px rgba(0, 0, 0, .10);
+  --cds-surface-popover: #ffffff; --cds-border: #e3e0d8; --cds-shadow-popover: 0 6px 24px rgba(0, 0, 0, .10); color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --color-fg: #ecebe6; --color-fg-muted: #a5a39b; --color-bg: #1c1b19; --color-panel: #262522; --color-border-line: #3a3935;
+  --cds-text-secondary: #a5a39b; --cds-chart-axis: #55534d; --cds-chart-grid: #302f2b; --cds-chart-muted: #6c6a63;
+  --cds-chart-reference: #9e998d; --cds-chart-status-critical: #e0664f;
+  --cds-surface-popover: #2b2a27; --cds-border: #3a3935; --cds-shadow-popover: 0 6px 24px rgba(0, 0, 0, .45); color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-fg: #ecebe6; --color-fg-muted: #a5a39b; --color-bg: #1c1b19; --color-panel: #262522; --color-border-line: #3a3935;
-    --cds-text-secondary: #a5a39b; --cds-chart-axis: #55534d; --cds-chart-grid: #302f2b; --cds-chart-muted: #6c6a63;
-    --cds-chart-reference: #9e998d; --cds-chart-status-critical: #e0664f;
-    --cds-surface-popover: #2b2a27; --cds-border: #3a3935; --cds-shadow-popover: 0 6px 24px rgba(0, 0, 0, .4);
+  :root:not([data-theme="light"]) {
+  --color-fg: #ecebe6; --color-fg-muted: #a5a39b; --color-bg: #1c1b19; --color-panel: #262522; --color-border-line: #3a3935;
+  --cds-text-secondary: #a5a39b; --cds-chart-axis: #55534d; --cds-chart-grid: #302f2b; --cds-chart-muted: #6c6a63;
+  --cds-chart-reference: #9e998d; --cds-chart-status-critical: #e0664f;
+  --cds-surface-popover: #2b2a27; --cds-border: #3a3935; --cds-shadow-popover: 0 6px 24px rgba(0, 0, 0, .45); color-scheme: dark;
   }
 }
-html { background: var(--color-bg); }
+html { background: var(--color-bg); transition: background-color .3s ease; }
 body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); -webkit-font-smoothing: antialiased; }
 .dash-skeleton { color: transparent !important; border-radius: 6px; background: linear-gradient(90deg, var(--color-panel) 25%, var(--color-border-line) 50%, var(--color-panel) 75%); background-size: 200% 100%; animation: cx-shimmer 1.4s infinite linear; }
 @keyframes cx-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .dash-skeleton { animation: none; } }
-.cx-toolbar-wrap { position: sticky; top: 10px; z-index: 20; max-width: 920px; margin: -32px auto 20px; display: flex; justify-content: flex-end; pointer-events: none; }
-.cx-toolbar { pointer-events: auto; display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 3px; border: 1px solid var(--color-border-line); border-radius: 999px; background: color-mix(in srgb, var(--color-panel) 85%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--cds-shadow-popover); font-family: var(--font-anthropic-sans); font-size: 13px; }
-.cx-toolbar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.cx-toolbar label { position: relative; cursor: pointer; }
-.cx-toolbar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.cx-toolbar label span { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; color: var(--color-fg-muted); white-space: nowrap; transition: background .2s ease, color .2s ease; }
-.cx-toolbar label:hover span { color: var(--color-fg); }
-.cx-toolbar input:checked + span { background: var(--color-bg); color: var(--color-fg); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
-.cx-toolbar input:focus-visible + span { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+
+/* Display panel: chart colours and theme */
+.cx-panel { z-index: 30; font-family: var(--font-anthropic-sans); font-size: 13px; color: var(--color-fg); }
+.cx-panel-body { display: flex; gap: 8px; align-items: center; padding: 6px; border: 1px solid var(--color-border-line); border-radius: 16px;
+  background: color-mix(in srgb, var(--color-panel) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--cds-shadow-popover); }
+.cx-seg { display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 2px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--color-border-line) 45%, transparent); min-width: 0; }
+.cx-seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cx-seg label { position: relative; cursor: pointer; }
+.cx-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cx-seg label span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; color: var(--color-fg-muted); white-space: nowrap; transition: background-color .2s ease, color .2s ease; }
+.cx-seg label:hover span { color: var(--color-fg); }
+.cx-seg input:checked + span { background: var(--color-bg); color: var(--color-fg); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.cx-seg input:focus-visible + span { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+.cx-seg svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.cx-seg svg .fill, .cx-seg-theme svg path:only-child { fill: currentColor; }
 .cx-dots { display: inline-flex; gap: 2px; }
 .cx-dots i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+.cx-panel-toggle { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--color-border-line); cursor: pointer; padding: 0;
+  background: color-mix(in srgb, var(--color-panel) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--cds-shadow-popover); color: var(--color-fg); }
+.cx-panel-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.cx-panel-toggle svg .fill { fill: currentColor; stroke: none; }
+.cx-panel-toggle:hover { transform: scale(1.06); }
+.cx-panel-toggle:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+
+/* Placement: top of page, pinned while scrolling */
+.cx-panel[data-place="top"] { position: sticky; top: 10px; max-width: 920px; margin: -38px auto 20px; display: flex; justify-content: flex-end; pointer-events: none; }
+.cx-panel[data-place="top"] .cx-panel-body { pointer-events: auto; border-radius: 999px; }
+/* Placement: lower right corner, always open */
+.cx-panel[data-place="corner"] { position: fixed; right: 18px; bottom: 18px; }
+.cx-panel[data-place="corner"] .cx-panel-body { flex-direction: column; align-items: stretch; }
+.cx-panel[data-place="corner"] .cx-seg { justify-content: space-between; }
+/* Placement: lower right button that opens the panel */
+.cx-panel[data-place="button"] { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 10px; }
+.cx-panel[data-place="button"] .cx-panel-toggle { display: grid; place-items: center; transition: transform .2s ease; }
+.cx-panel[data-place="button"] .cx-panel-body { flex-direction: column; align-items: stretch; transform-origin: bottom right; }
+.cx-panel[data-place="button"] .cx-panel-body[hidden] { display: none; }
+.cx-panel[data-place="button"] .cx-seg { justify-content: space-between; }
+@media (prefers-reduced-motion: no-preference) {
+  .cx-panel[data-place="button"] .cx-panel-body:not([hidden]) { animation: cx-pop .18s ease-out; }
+}
+@keyframes cx-pop { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) {
-  .cx-toolbar-wrap { position: static; margin: -24px auto 20px; justify-content: flex-start; overflow-x: auto; }
+  .cx-panel[data-place="top"] { position: static; margin: -28px auto 20px; justify-content: flex-start; }
+  .cx-panel[data-place="top"] .cx-panel-body { flex-wrap: wrap; border-radius: 16px; }
+  .cx-panel[data-place="corner"] { right: 10px; bottom: 10px; }
   .cx-dots { display: none; }
 }
-@media print { .cx-toolbar-wrap { display: none; } }
+@media print { .cx-panel { display: none; } }
 .site-foot { max-width: 920px; margin: 0 auto; padding: 24px 0 8px; border-top: 1px solid var(--color-border-line); color: var(--color-fg-muted); font-size: 13px; line-height: 1.6; }
 .site-foot a { color: inherit; }
 </style>
 </head>
 <body>
-<div class="cx-toolbar-wrap">
-  <fieldset class="cx-toolbar">
-    <legend>Chart colours</legend>
-    <label><input type="radio" name="cx-colors" value="bright" checked><span><b class="cx-dots"><i style="background:#257de0"></i><i style="background:#f47230"></i><i style="background:#00b894"></i><i style="background:#f2a600"></i><i style="background:#ee7fac"></i><i style="background:#008a17"></i></b>Bright</span></label>
-    <label><input type="radio" name="cx-colors" value="vivid"><span><b class="cx-dots"><i style="background:#E8590C"></i><i style="background:#1C7ED6"></i><i style="background:#2F9E44"></i><i style="background:#AE3EC9"></i><i style="background:#F59F00"></i><i style="background:#E64980"></i></b>Vivid</span></label>
-    <label><input type="radio" name="cx-colors" value="cb"><span><b class="cx-dots"><i style="background:#D55E00"></i><i style="background:#0072B2"></i><i style="background:#CC79A7"></i><i style="background:#E69F00"></i><i style="background:#009E73"></i><i style="background:#56B4E9"></i></b>Colour-blind safe</span></label>
-  </fieldset>
+<div class="cx-panel" data-place="button">
+  <button class="cx-panel-toggle" type="button" aria-expanded="false" aria-controls="cx-panel-body" aria-label="Display options: chart colours and theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 0 0 0 15c1 0 1.6-.7 1.6-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5h1.8A3.9 3.9 0 0 0 17.5 8.6C17.5 5.2 14.1 2.5 10 2.5z"/><circle cx="6.3" cy="9.3" r="1.1" class="fill"/><circle cx="8.6" cy="6.2" r="1.1" class="fill"/><circle cx="12.2" cy="6.2" r="1.1" class="fill"/><circle cx="14.4" cy="9.2" r="1.1" class="fill"/></svg></button>
+  <div class="cx-panel-body" id="cx-panel-body" role="group" aria-label="Display options">
+    <fieldset class="cx-seg">
+      <legend>Colours</legend>
+      <label><input type="radio" name="cx-colors" value="bright" checked><span><b class="cx-dots"><i style="background:#257de0"></i><i style="background:#f47230"></i><i style="background:#00b894"></i><i style="background:#f2a600"></i><i style="background:#ee7fac"></i><i style="background:#008a17"></i></b>Bright</span></label>
+      <label><input type="radio" name="cx-colors" value="vivid"><span><b class="cx-dots"><i style="background:#E8590C"></i><i style="background:#1C7ED6"></i><i style="background:#2F9E44"></i><i style="background:#AE3EC9"></i><i style="background:#F59F00"></i><i style="background:#E64980"></i></b>Vivid</span></label>
+      <label><input type="radio" name="cx-colors" value="cb"><span><b class="cx-dots"><i style="background:#D55E00"></i><i style="background:#0072B2"></i><i style="background:#CC79A7"></i><i style="background:#E69F00"></i><i style="background:#009E73"></i><i style="background:#56B4E9"></i></b>Colour-blind safe</span></label>
+    </fieldset>
+    <fieldset class="cx-seg cx-seg-theme">
+      <legend>Theme</legend>
+      <label><input type="radio" name="cx-theme" value="auto" checked><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5z" class="fill"/></svg>Auto</span></label>
+      <label><input type="radio" name="cx-theme" value="light"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>Light</span></label>
+      <label><input type="radio" name="cx-theme" value="dark"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.8A5.6 5.6 0 0 1 6.2 2.5 5.6 5.6 0 1 0 13.5 9.8z"/></svg>Dark</span></label>
+    </fieldset>
+  </div>
 </div>
 <style>
 .cx { max-width: 920px; margin: 0 auto; color: var(--color-fg); font-family: var(--font-anthropic-sans); }
@@ -227,7 +282,8 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
 <noscript><p style="max-width:920px;margin:0 auto">This page needs JavaScript to draw its charts.</p></noscript>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script>
-// Stand-in for the Claude data viewer's `dash` API, so the same page code runs on GitHub Pages.
+// Stand-in for the Claude data viewer's `dash` API, so the same page code runs on GitHub Pages,
+// plus the display panel: chart colours and light/dark theme.
 (() => {
   const FILES = {
     station_years: 'data/station_years.json',
@@ -235,24 +291,23 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
     spell_2023: 'data/spell_2023.json',
     stations: 'data/stations.json',
   };
-  // Station colours, in station order: Sault Ste. Marie A, Lake Superior PP, Montreal River,
-  // Wawa A, Chapleau A, Elliot Lake A. Each palette has light- and dark-mode shades,
-  // checked for colour-blind separation and lightness on each background.
   const PALETTES = {
-    bright: { light: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17'],
-              dark:  ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23'] },
-    vivid:  { light: ['#E8590C', '#1C7ED6', '#2F9E44', '#AE3EC9', '#F59F00', '#E64980'],
-              dark:  ['#E8590C', '#1C7ED6', '#2F9E44', '#AE3EC9', '#d28e05', '#E64980'] },
-    cb:     { light: ['#D55E00', '#0072B2', '#CC79A7', '#E69F00', '#009E73', '#56B4E9'],
-              dark:  ['#D55E00', '#0072B2', '#CC79A7', '#d28e05', '#009E73', '#3d9bd6'] },
+    bright: { light: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17'], dark: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23'] },
+    vivid: { light: ['#E8590C', '#1C7ED6', '#2F9E44', '#AE3EC9', '#F59F00', '#E64980'], dark: ['#E8590C', '#1C7ED6', '#2F9E44', '#AE3EC9', '#d28e05', '#E64980'] },
+    cb: { light: ['#D55E00', '#0072B2', '#CC79A7', '#E69F00', '#009E73', '#56B4E9'], dark: ['#D55E00', '#0072B2', '#CC79A7', '#d28e05', '#009E73', '#3d9bd6'] }
   };
   const ALIASES = { colourblind: 'cb', colorblind: 'cb', 'colour-blind': 'cb', 'color-blind': 'cb' };
   const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  const readStored = () => { try { return localStorage.getItem('cx-colors'); } catch (e) { return null; } };
-  const fromUrl = new URLSearchParams(location.search).get('colors');
-  let paletteKey = [fromUrl && (ALIASES[fromUrl.toLowerCase()] || fromUrl.toLowerCase()), readStored(), 'bright']
+  const stored = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+  const params = new URLSearchParams(location.search);
+  const urlColors = params.get('colors');
+  let paletteKey = [urlColors && (ALIASES[urlColors.toLowerCase()] || urlColors.toLowerCase()), stored('cx-colors'), 'bright']
     .find((k) => k && PALETTES[k]);
-  const shades = () => PALETTES[paletteKey][darkQuery && darkQuery.matches ? 'dark' : 'light'];
+  let themeKey = [params.get('theme'), stored('cx-theme'), 'auto'].find((k) => ['auto', 'light', 'dark'].includes(k));
+  const isDark = () => themeKey === 'dark' || (themeKey === 'auto' && !!darkQuery && darkQuery.matches);
+  const shades = () => PALETTES[paletteKey][isDark() ? 'dark' : 'light'];
+
   const raw = {}; const calcs = {}; const draws = []; let state = 'loading';
   const dash = {
     colors: shades().slice(),
@@ -280,7 +335,7 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
     if (!('ResizeObserver' in window)) return;
     draws.forEach(([name, fn]) => {
       if (!name) return;
-      document.querySelectorAll(`[data-draw="${name}"].cx-chart`).forEach((el) => {
+      document.querySelectorAll(`[data-draw="${name}"].cx-chart, [data-draw="${name}"].cx-spark`).forEach((el) => {
         let last = el.clientWidth, raf = 0;
         new ResizeObserver(() => {
           const w = el.clientWidth;
@@ -300,29 +355,50 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
       .catch((e) => { console.error(e); state = 'error'; runAll(); });
   };
 
-  // Colour switcher: recolours every chart, legend swatch and the tooltips' marks.
-  const applyPalette = (redraw) => {
+  // Display panel
+  const setUrl = (name, value, fallback) => {
+    const url = new URL(location.href);
+    if (value === fallback) url.searchParams.delete(name); else url.searchParams.set(name, value);
+    history.replaceState(null, '', url);
+  };
+  const apply = (redraw) => {
+    if (themeKey === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', themeKey);
     dash.colors.splice(0, dash.colors.length, ...shades());
     document.querySelectorAll('[data-swatch]').forEach((el) => {
       el.style.background = dash.colors[Number(el.getAttribute('data-swatch')) % dash.colors.length];
     });
-    document.querySelectorAll('.cx-toolbar input[name="cx-colors"]').forEach((r) => { r.checked = r.value === paletteKey; });
+    document.querySelectorAll('input[name="cx-colors"]').forEach((r) => { r.checked = r.value === paletteKey; });
+    document.querySelectorAll('input[name="cx-theme"]').forEach((r) => { r.checked = r.value === themeKey; });
     if (redraw && state === 'ok') runAll();
   };
   dash._setPalette = (key) => {
     if (!PALETTES[key]) return;
-    paletteKey = key;
-    try { localStorage.setItem('cx-colors', key); } catch (e) { /* private mode */ }
-    const url = new URL(location.href);
-    if (key === 'bright') url.searchParams.delete('colors'); else url.searchParams.set('colors', key);
-    history.replaceState(null, '', url);
-    applyPalette(true);
+    paletteKey = key; store('cx-colors', key); setUrl('colors', key, 'bright'); apply(true);
+  };
+  dash._setTheme = (key) => {
+    if (!['auto', 'light', 'dark'].includes(key)) return;
+    themeKey = key; store('cx-theme', key); setUrl('theme', key, 'auto'); apply(true);
   };
   document.addEventListener('change', (e) => {
-    if (e.target && e.target.name === 'cx-colors') dash._setPalette(e.target.value);
+    if (!e.target) return;
+    if (e.target.name === 'cx-colors') dash._setPalette(e.target.value);
+    if (e.target.name === 'cx-theme') dash._setTheme(e.target.value);
   });
-  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', () => applyPalette(true));
-  dash._applyPalette = applyPalette;
+  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', () => { if (themeKey === 'auto') apply(true); });
+
+  const panel = document.querySelector('.cx-panel');
+  const toggle = panel && panel.querySelector('.cx-panel-toggle');
+  const body = panel && panel.querySelector('.cx-panel-body');
+  if (panel && toggle && body) {
+    const isButton = () => panel.getAttribute('data-place') === 'button';
+    const setOpen = (open) => { body.hidden = isButton() && !open; toggle.setAttribute('aria-expanded', String(open)); };
+    setOpen(false);
+    toggle.addEventListener('click', () => setOpen(body.hidden));
+    document.addEventListener('click', (e) => { if (isButton() && !panel.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isButton() && !body.hidden) { setOpen(false); toggle.focus(); } });
+  }
+  dash._apply = apply;
   window.dash = dash;
 })();
 </script>
@@ -870,6 +946,6 @@ dash.calc('cross_fuel', {
   });
 })();
 </script>
-<script>window.dash._applyPalette(false); window.dash._start();</script>
+<script>window.dash._apply(false); window.dash._start();</script>
 </body>
 </html>
