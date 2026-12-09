@@ -75,6 +75,11 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
 .cx-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
 .cx-big { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 36px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .cx-lab { display: block; margin-top: var(--cds-gap-xs); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.4; }
+.cx-tile { --tile-accent: var(--cds-chart-status-critical); display: flex; flex-direction: column; position: relative; }
+.cx-tile:hover { z-index: 2; background: color-mix(in srgb, var(--tile-accent) 11%, var(--color-panel)); border-color: color-mix(in srgb, var(--tile-accent) 55%, var(--color-border-line)); }
+.cx-spark { position: relative; height: 40px; margin-top: auto; padding-top: var(--cds-gap-sm); }
+.cx-spark svg { display: block; overflow: visible; }
+.cx-spark text { fill: var(--cds-text-secondary); font-size: 10px; font-family: var(--font-anthropic-sans); }
 .cx-sec { margin: 64px 0 0; }
 .cx-h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(22px, 3.4vw, 28px); line-height: 1.25; margin: 0 0 var(--cds-gap-sm); }
 .cx-p { line-height: 1.6; max-width: 66ch; margin: 0 0 var(--cds-gap-md); }
@@ -109,9 +114,9 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
 .cx-foot { margin: 64px 0 24px; }
 @media (prefers-reduced-motion: no-preference) {
   .cx-chart .cx-mark { transition: opacity .2s ease, transform .2s ease, stroke-width .2s ease; }
-  .cx-tile { transition: transform .25s ease, box-shadow .25s ease; }
+  .cx-tile { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease; }
   .cx-tile:hover { transform: translateY(-3px); box-shadow: var(--cds-shadow-popover); }
-  .cx-anim .cx-sec, .cx-anim .cx-tile { transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease; }
+  .cx-anim .cx-sec, .cx-anim .cx-tile { transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease, background-color .25s ease, border-color .25s ease; }
   .cx-anim .cx-sec:not(.cx-in), .cx-anim .cx-tile:not(.cx-in) { opacity: 0; transform: translateY(18px); }
 }
 @media print { .cx-sec, .cx-tile { opacity: 1 !important; transform: none !important; } }
@@ -123,10 +128,10 @@ body { margin: 0; padding: 48px 20px 24px; background: var(--color-bg); color: v
     <h1 class="cx-title">When temperature overtakes humidity: 65 years of crossover days near Searchmont</h1>
     <p class="cx-lede">Sault Ste. Marie A, the closest federal weather station, reached crossover at noon on <span class="cx-num dash-skeleton" data-draw="ssmCross" data-source="station_totals" data-field="cross" data-where="station=Sault Ste. Marie A">—</span> days in <span class="cx-num dash-skeleton" data-draw="ssmSeasons" data-source="station_totals" data-field="seasons" data-where="station=Sault Ste. Marie A">—</span> fire seasons. Inland at Chapleau A it happened <span class="cx-num dash-skeleton" data-draw="chapCross" data-source="station_totals" data-field="cross" data-where="station=Chapleau A">—</span> times in <span class="cx-num dash-skeleton" data-draw="chapSeasons" data-source="station_totals" data-field="seasons" data-where="station=Chapleau A">—</span> seasons, and almost always in spring.</p>
     <div class="cx-tiles" id="tiles">
-      <div class="cx-tile" id="tile-all"><span class="cx-big dash-skeleton" data-draw="allN" data-source="window_counts" data-field="n" data-where="period=all">—</span><span class="cx-lab">crossover days at six stations, April–October</span></div>
-      <div class="cx-tile" id="tile-spring"><span class="cx-big dash-skeleton" data-draw="springN" data-source="window_counts" data-field="n" data-where="period=apr_jun">—</span><span class="cx-lab">of them fell in April, May or June</span></div>
-      <div class="cx-tile" id="tile-ssm"><span class="cx-big dash-skeleton" data-draw="ssmCross" data-source="station_totals" data-field="cross" data-where="station=Sault Ste. Marie A">—</span><span class="cx-lab">at Sault Ste. Marie A, 44 km from Searchmont</span></div>
-      <div class="cx-tile" id="tile-hot"><span class="cx-big dash-skeleton" data-draw="hot88" data-source="crossover_days" data-field="temp" data-where="date=1988-07-07&amp;station=Sault Ste. Marie A">—</span><span class="cx-lab">°C, the hottest crossover: Sault Ste. Marie A, 7 July 1988</span></div>
+      <div class="cx-tile" id="tile-all"><span class="cx-big dash-skeleton" data-draw="allN" data-source="window_counts" data-field="n" data-where="period=all">—</span><span class="cx-lab">crossover days at six stations, April–October</span><div class="cx-spark dash-skeleton" data-draw="sparkAll" data-source="station_years"></div></div>
+      <div class="cx-tile" id="tile-spring"><span class="cx-big dash-skeleton" data-draw="springN" data-source="window_counts" data-field="n" data-where="period=apr_jun">—</span><span class="cx-lab">of them fell in April, May or June</span><div class="cx-spark dash-skeleton" data-draw="sparkMonths" data-source="crossover_days"></div></div>
+      <div class="cx-tile" id="tile-ssm"><span class="cx-big dash-skeleton" data-draw="ssmCross" data-source="station_totals" data-field="cross" data-where="station=Sault Ste. Marie A">—</span><span class="cx-lab">at Sault Ste. Marie A, 44 km from Searchmont</span><div class="cx-spark dash-skeleton" data-draw="sparkSSM" data-source="station_years"></div></div>
+      <div class="cx-tile" id="tile-hot"><span class="cx-big dash-skeleton" data-draw="hot88" data-source="crossover_days" data-field="temp" data-where="date=1988-07-07&amp;station=Sault Ste. Marie A">—</span><span class="cx-lab">°C, the hottest crossover: Sault Ste. Marie A, 7 July 1988</span><div class="cx-spark dash-skeleton" data-draw="sparkTemps" data-source="crossover_days"></div></div>
     </div>
   </header>
 
@@ -740,6 +745,114 @@ dash.calc('cross_fuel', {
         .attr('y', (r) => y(r.near10)).attr('height', (r) => Math.max(0, y(0) - y(r.near10)));
       if (decG) decG.transition().delay(rows.length * 16 + 300).duration(600).style('opacity', 1);
     });
+  });
+
+  // Sparklines in the headline tiles
+  const accent = 'var(--cds-chart-status-critical)';
+  const sparkSvg = (el, label) => {
+    el.replaceChildren();
+    const W = Math.max(100, el.clientWidth), H = 32;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+    svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', H - 11).attr('y2', H - 11).style('stroke', 'var(--cds-chart-axis)');
+    return { svg, W, H, base: H - 11 };
+  };
+  const growBars = (el, key, sel, y, top, height, stagger) => C.animate(el, key, () => sel.attr('y', y(0)).attr('height', 0), () => sel.transition()
+    .delay(stagger).duration(450).ease(d3.easeCubicOut).attr('y', top).attr('height', height));
+
+  dash.draw('sparkAll', (el) => {
+    const d = dash.data('station_years');
+    if (!C.settle(el, d)) { el.replaceChildren(); return; }
+    const { svg, W, H, base } = sparkSvg(el, 'Crossover days per season at all six stations, 1962 to 2026, coloured by station.');
+    const years = d3.range(d3.min(d.data, (r) => r.year), d3.max(d.data, (r) => r.year) + 1);
+    const byYear = years.map((yr) => { const o = { year: yr }; C.ORDER.forEach((s) => { o[s] = 0; }); return o; });
+    const idx = new Map(byYear.map((o) => [o.year, o]));
+    d.data.forEach((r) => { const o = idx.get(r.year); if (o && C.ORDER.includes(r.station)) o[r.station] += r.cross; });
+    const total = (o) => d3.sum(C.ORDER, (s) => o[s]);
+    const x = d3.scaleBand().domain(years).range([0, W]).padding(0.2);
+    const y = d3.scaleLinear().domain([0, d3.max(byYear, total) || 1]).range([base, 1]);
+    const segs = svg.append('g').selectAll('g').data(d3.stack().keys(C.ORDER)(byYear)).join('g').style('fill', (s) => C.colorOf(s.key))
+      .selectAll('rect').data((s) => s.map((v) => Object.assign([v[0], v[1]], { year: v.data.year }))).join('rect')
+      .attr('x', (v) => x(v.year)).attr('width', x.bandwidth()).attr('y', (v) => y(v[1])).attr('height', (v) => Math.max(0, y(v[0]) - y(v[1])));
+    svg.append('text').attr('x', 0).attr('y', H - 1).text(years[0]);
+    svg.append('text').attr('x', W).attr('y', H - 1).attr('text-anchor', 'end').text(years[years.length - 1]);
+    const tip = makeTip(el);
+    svg.append('g').selectAll('rect').data(byYear).join('rect').attr('x', (o) => x(o.year)).attr('width', x.step()).attr('y', 0).attr('height', base).style('fill', 'transparent')
+      .on('pointerenter pointermove', (event, o) => { const n = total(o); tip.show(event, [String(o.year), `${n} crossover day${n === 1 ? '' : 's'}, all stations`]); })
+      .on('pointerleave', tip.hide);
+    growBars(el, 'sparkAll', segs, y, (v) => y(v[1]), (v) => Math.max(0, y(v[0]) - y(v[1])), (v) => (v.year - years[0]) * 10);
+  });
+
+  dash.draw('sparkMonths', (el) => {
+    const d = dash.data('crossover_days');
+    if (!C.settle(el, d)) { el.replaceChildren(); return; }
+    const { svg, W, H, base } = sparkSvg(el, 'Crossover days by month, April to October, with April to June highlighted.');
+    const months = [4, 5, 6, 7, 8, 9, 10];
+    const letters = ['A', 'M', 'J', 'J', 'A', 'S', 'O'];
+    const names = ['April', 'May', 'June', 'July', 'August', 'September', 'October'];
+    const counts = months.map((mo, i) => ({ mo, i, n: d.data.filter((r) => Number(r.date.slice(5, 7)) === mo).length }));
+    const x = d3.scaleBand().domain(months).range([0, W]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, d3.max(counts, (c) => c.n) || 1]).range([base, 1]);
+    const bars = svg.append('g').selectAll('rect').data(counts).join('rect')
+      .attr('x', (c) => x(c.mo)).attr('width', x.bandwidth()).attr('y', (c) => y(c.n)).attr('height', (c) => Math.max(0, base - y(c.n))).attr('rx', 1.5)
+      .style('fill', (c) => (c.mo <= 6 ? accent : 'var(--cds-chart-muted)'));
+    svg.append('g').selectAll('text').data(counts).join('text').attr('x', (c) => x(c.mo) + x.bandwidth() / 2).attr('y', H - 1).attr('text-anchor', 'middle').text((c) => letters[c.i]);
+    const tip = makeTip(el);
+    svg.append('g').selectAll('rect').data(counts).join('rect').attr('x', (c) => x(c.mo) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', 0).attr('height', base).style('fill', 'transparent')
+      .on('pointerenter pointermove', (event, c) => tip.show(event, [names[c.i], `${c.n} crossover day${c.n === 1 ? '' : 's'}`]))
+      .on('pointerleave', tip.hide);
+    growBars(el, 'sparkMonths', bars, y, (c) => y(c.n), (c) => Math.max(0, base - y(c.n)), (c) => c.i * 70);
+  });
+
+  dash.draw('sparkSSM', (el) => {
+    const d = dash.data('station_years');
+    if (!C.settle(el, d)) { el.replaceChildren(); return; }
+    const tile = el.closest('.cx-tile');
+    if (tile) tile.style.setProperty('--tile-accent', C.colorAt(0));
+    const rows = d.data.filter((r) => r.station === 'Sault Ste. Marie A').sort((a, b) => a.year - b.year);
+    if (!rows.length) { el.replaceChildren(); return; }
+    const { svg, W, H, base } = sparkSvg(el, 'Crossover days each season at Sault Ste. Marie A, 1962 to 2026.');
+    const years = d3.range(rows[0].year, rows[rows.length - 1].year + 1);
+    const byYear = new Map(rows.map((r) => [r.year, r]));
+    const x = d3.scaleBand().domain(years).range([0, W]).padding(0.2);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.cross) || 1]).range([base, 1]);
+    const bars = svg.append('g').selectAll('rect').data(rows.filter((r) => r.cross > 0)).join('rect')
+      .attr('x', (r) => x(r.year)).attr('width', Math.max(2, x.bandwidth())).attr('y', (r) => y(r.cross)).attr('height', (r) => Math.max(0, base - y(r.cross)))
+      .style('fill', C.colorAt(0));
+    svg.append('text').attr('x', 0).attr('y', H - 1).text(years[0]);
+    svg.append('text').attr('x', W).attr('y', H - 1).attr('text-anchor', 'end').text(years[years.length - 1]);
+    const tip = makeTip(el);
+    svg.append('g').selectAll('rect').data(years).join('rect').attr('x', (yr) => x(yr)).attr('width', x.step()).attr('y', 0).attr('height', base).style('fill', 'transparent')
+      .on('pointerenter pointermove', (event, yr) => {
+        const r = byYear.get(yr);
+        tip.show(event, [String(yr), r ? `${r.cross} crossover day${r.cross === 1 ? '' : 's'}` : 'No data']);
+      })
+      .on('pointerleave', tip.hide);
+    growBars(el, 'sparkSSM', bars, y, (r) => y(r.cross), (r) => Math.max(0, base - y(r.cross)), (r, i) => 200 + i * 150);
+  });
+
+  dash.draw('sparkTemps', (el) => {
+    const d = dash.data('crossover_days');
+    if (!C.settle(el, d)) { el.replaceChildren(); return; }
+    const temps = d.data.map((r) => r.temp).filter((v) => v != null);
+    if (!temps.length) { el.replaceChildren(); return; }
+    const { svg, W, H, base } = sparkSvg(el, 'Spread of noon temperatures on crossover days, with the hottest highlighted.');
+    const max = d3.max(temps);
+    const lo = Math.floor(d3.min(temps) / 2) * 2, hi = Math.ceil((max + 0.01) / 2) * 2;
+    const bins = d3.bin().domain([lo, hi]).thresholds(d3.range(lo, hi, 2))(temps);
+    const x = d3.scaleLinear().domain([lo, hi]).range([0, W]);
+    const y = d3.scaleLinear().domain([0, d3.max(bins, (b) => b.length) || 1]).range([base, 1]);
+    const bars = svg.append('g').selectAll('rect').data(bins).join('rect')
+      .attr('x', (b) => x(b.x0) + 1).attr('width', (b) => Math.max(1, x(b.x1) - x(b.x0) - 2)).attr('y', (b) => y(b.length)).attr('height', (b) => Math.max(0, base - y(b.length))).attr('rx', 1.5)
+      .style('fill', (b) => (max >= b.x0 && max < b.x1 ? accent : 'var(--cds-chart-muted)'));
+    const maxBin = bins.find((bn) => max >= bn.x0 && max < bn.x1);
+    if (maxBin) svg.append('circle').attr('cx', x(max)).attr('cy', y(maxBin.length) - 5).attr('r', 3).style('fill', accent);
+    svg.append('text').attr('x', 0).attr('y', H - 1).text(`${lo}°`);
+    svg.append('text').attr('x', W).attr('y', H - 1).attr('text-anchor', 'end').text(`${hi}°`);
+    const tip = makeTip(el);
+    svg.append('g').selectAll('rect').data(bins).join('rect').attr('x', (b) => x(b.x0)).attr('width', (b) => x(b.x1) - x(b.x0)).attr('y', 0).attr('height', base).style('fill', 'transparent')
+      .on('pointerenter pointermove', (event, b) => tip.show(event, [`${b.x0}–${b.x1} °C`, `${b.length} crossover day${b.length === 1 ? '' : 's'}`]))
+      .on('pointerleave', tip.hide);
+    growBars(el, 'sparkTemps', bars, y, (b) => y(b.length), (b) => Math.max(0, base - y(b.length)), (b, i) => i * 50);
   });
 
   // Table of all crossover days
